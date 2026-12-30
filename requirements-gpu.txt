@@ -1,0 +1,8 @@
+# So para GPU NVIDIA no Windows; instale depois do requirements.txt.
+# O ctranslate2 carrega o cuBLAS em tempo de execucao e nao o traz na wheel; o
+# transcrever.py poe a pasta dele no PATH do proprio processo. O ditado.py e o
+# bancada.py deste fork ainda nao fazem isso -- o recorte e o do repositorio
+# de origem, e o CLI de arquivos o reusa.
+# Medido em 20/10/2026 numa GTX 1050 Ti, com o ctranslate2 4.8.3: o cuBLAS
+# basta, e o cuDNN nao precisou entrar.
+nvidia-cublas-cu12==12.8.4.1

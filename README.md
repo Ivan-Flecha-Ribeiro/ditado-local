@@ -64,6 +64,20 @@ python extrair_vocabulario.py "C:\path\to\your\notes"
 
 The measuring bench is reusable too: record two or three samples of your own voice with `gravar.cmd`, edit the terms at the top of `bancada.py`, and it will measure wait time, word error rate and vocabulary hits for each model on your hardware.
 
+## Transcribe a file (for agents, or from a terminal)
+
+Live dictation still goes through the hotkey. To turn an audio file already on disk into text — a WhatsApp `.ogg`, a meeting `.m4a`, the audio of an `.mp4` — run `transcrever.py`. Coding agents should follow `AGENTS.md`.
+
+```
+.venv\Scripts\python.exe -u transcrever.py "C:\path\to\audio.ogg"
+.venv\Scripts\python.exe -u transcrever.py "C:\path\to\audio.ogg" --json
+transcrever.cmd "C:\path\to\pasta" --srt --saida "C:\path\to\legendas"
+```
+
+Progress is printed to stderr; the transcript is printed to stdout. The default is plain text. `--json` adds segments and timestamps. The process loads the same cached model as the service (`local_files_only=True`), reads `vocabulario.json` when it exists, and exits. It does not open the microphone and does not touch the history.
+
+`--device auto` (the default) uses the GPU when CUDA is available, and otherwise runs on CPU with `int8`. A PC with no discrete GPU does not need `DEVICE = "cpu"` in `config.py` for this CLI. `wav` works without ffmpeg; `mp3`, `m4a`, `ogg`/`opus`, `mp4` and `webm` need ffmpeg on PATH if PyAV cannot open them.
+
 ## Notes
 
 Built for Brazilian Portuguese dictation (`language: "pt"` in `config.py`; change it for yours). The code and comments are in Portuguese: I built this for my own daily use, and I am publishing it as it runs on my machine.
